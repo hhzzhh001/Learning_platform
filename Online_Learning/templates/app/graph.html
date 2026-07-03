@@ -1,0 +1,370 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}图谱 — 学习路径规划{% endblock %}
+
+{% block css %}
+<link href="{% static 'css/graph.css' %}" rel="stylesheet" type="text/css"/>
+<link rel="stylesheet" href="{% static 'css/graph.css' %}">
+<link href="https://cdn.bootcss.com/bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet">
+<meta name="keywords" content="">
+<link href='http://fonts.googleapis.com/css?family=Roboto:400,100,300,700,900' rel='stylesheet' type='text/css'>
+<!-- Bootstrap and Font Awesome css -->
+<link href="{% static 'css/font-awesome.css' %}" rel="stylesheet">
+<link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+<!-- owl carousel css -->
+<link href="{% static 'css/owl.carousel.css' %}" rel="stylesheet">
+<link href="{% static 'css/owl.theme.css' %}" rel="stylesheet">
+<!-- Theme stylesheet -->
+<link href="{% static 'css/style.default.css' %}" rel="stylesheet" id="theme-stylesheet">
+<!-- Custom stylesheet - for your changes -->
+<link href="{% static 'css/custom.css' %}" rel="stylesheet">
+<!-- CSS Animations -->
+<link href="{% static 'css/animate.css' %}" rel="stylesheet">
+<!-- Favicon -->
+<link rel="shortcut icon" href="{% static 'img/favicon.png' %}">
+<!-- Mordernizr -->
+<style>
+    /* ===== 路径规划面板样式 — 集成在 graph.html 中 ===== */
+    #path-panel {
+        position: absolute;
+        top: 100px;
+        left: 20px;
+        z-index: 10;
+        background: rgba(255,255,255,0.95);
+        padding: 16px 18px;
+        border-radius: 10px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        width: 310px;
+        max-height: 80vh;
+        overflow-y: auto;
+        transition: all 0.3s;
+    }
+    #path-panel h5 {
+        color: #2c3e50;
+        margin-bottom: 10px;
+        font-weight: bold;
+        border-bottom: 2px solid #5cb85c;
+        padding-bottom: 6px;
+        font-size: 14px;
+    }
+    #path-panel .subtitle {
+        font-size: 11px;
+        color: #999;
+        margin-bottom: 10px;
+        display: block;
+    }
+    #path-panel select {
+        width: 100%;
+        margin-bottom: 8px;
+        font-size: 13px;
+        height: 34px;
+    }
+    #path-panel .btn-plan {
+        width: 100%;
+        background: #5cb85c;
+        color: white;
+        font-weight: bold;
+        font-size: 14px;
+        padding: 7px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+    #path-panel .btn-plan:hover { background: #449d44; }
+    #path-panel .btn-plan:disabled { background: #ccc; cursor: not-allowed; }
+    #path-panel .btn-clear {
+        width: 100%;
+        margin-top: 6px;
+        background: none;
+        border: 1px solid #ddd;
+        color: #888;
+        font-size: 12px;
+        padding: 5px;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+    #path-panel .btn-clear:hover { background: #f5f5f5; color: #555; }
+
+    /* 加载动画 */
+    #path-loading {
+        display: none;
+        text-align: center;
+        color: #5cb85c;
+        margin: 8px 0;
+        font-size: 13px;
+    }
+    /* 错误提示 */
+    #path-error {
+        display: none;
+        color: #d9534f;
+        font-size: 12px;
+        margin-top: 6px;
+    }
+    /* 结果区域 */
+    #path-result {
+        display: none;
+        margin-top: 12px;
+        animation: fadeInUp 0.4s ease-out;
+    }
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    /* 关键路径显示 */
+    #cp-display {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 10px 12px;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.7;
+        word-break: break-all;
+    }
+    #cp-display .cp-arrow { color: #ffd700; font-weight: bold; margin: 0 3px; }
+    #cp-display .cp-label { font-size: 10px; opacity: 0.85; display: block; margin-bottom: 3px; }
+    #cp-display .cp-stat { font-size: 11px; margin-top: 4px; opacity: 0.9; }
+    /* 学期计划 */
+    #sem-plan .sem-item {
+        background: #f8f9fa;
+        border-left: 4px solid #5cb85c;
+        padding: 6px 10px;
+        margin-bottom: 5px;
+        border-radius: 0 5px 5px 0;
+        font-size: 12px;
+        transition: all 0.3s;
+    }
+    #sem-plan .sem-item:hover { background: #e8f5e9; transform: translateX(3px); }
+    #sem-plan .sem-num { font-weight: bold; color: #5cb85c; font-size: 13px; }
+
+    /* 图例 */
+    #path-legend-bar {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(0,0,0,0.75);
+        color: white;
+        padding: 6px 18px;
+        border-radius: 20px;
+        font-size: 12px;
+        z-index: 5;
+        pointer-events: none;
+        display: none;
+    }
+    #path-legend-bar .ldot {
+        display: inline-block;
+        width: 10px; height: 10px;
+        border-radius: 50%;
+        margin: 0 3px;
+        vertical-align: middle;
+    }
+    #path-legend-bar .ldot.crit {
+        background: #ff4444;
+        box-shadow: 0 0 8px #ff4444;
+        animation: ldBreathe 1.5s ease-in-out infinite;
+    }
+    #path-legend-bar .ldot.pre { background: rgba(108,164,108,0.5); }
+    @keyframes ldBreathe {
+        0%, 100% { box-shadow: 0 0 4px #ff4444; }
+        50% { box-shadow: 0 0 16px #ff4444, 0 0 24px #ff2222; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+        </button>
+        <a class="navbar-brand scrollTo" href="#">软件工程在线学习平台</a>
+    </div>
+
+    <div class="navbar-collapse collapse" >
+        <ul class="nav navbar-nav navbar-right">
+            <li class="active"><a href="{% url 'index'%}">首页</a></li>
+            <li><a href="{% url 'graph'%}">图谱</a></li>
+            <li><a href="{% url 'search'%}">搜索</a></li>
+            <li><a href="#">关于我们</a></li>
+            <li><a href="{% url 'login' %}">登录</a></li>
+            <li><a href="{% url 'register' %}" style="!important">注册</a></li>
+        </ul>
+    </div>
+    <hr style="margin-top: 5px;"/>
+</div>
+
+<div style="text-align: center;">
+    <!-- D3 力导向图（含 SVG 滤镜定义） -->
+    <svg width="1000" height="560" id="svg1" style="margin-top: -50px;margin-left: 230px;">
+        <defs>
+            <!-- 呼吸灯光晕 -->
+            <filter id="glow-breath" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="b1"/>
+                <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="b2"/>
+                <feMerge>
+                    <feMergeNode in="b2"/>
+                    <feMergeNode in="b1"/>
+                    <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+            </filter>
+            <filter id="glow-strong" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="b1"/>
+                <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="b2"/>
+                <feMerge>
+                    <feMergeNode in="b2"/>
+                    <feMergeNode in="b1"/>
+                    <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+            </filter>
+        </defs>
+    </svg>
+
+    <!-- 搜索框 -->
+    <div id="search1">
+        <input type="text" class="form-control" placeholder="请输入关键词过滤">
+    </div>
+
+    <!-- 课程信息面板（悬停显示） -->
+    <div id="info" style="text-align: left;">
+        <h4></h4>
+    </div>
+
+    <!-- === 路径规划面板 === -->
+    <div id="path-panel">
+        <h5><i class="fa fa-map-signs"></i> 智能学习路径规划</h5>
+        <span class="subtitle">选择目标课程，自动计算最优先修路径</span>
+
+        <select id="target-course-select" class="form-control">
+            <option value="">-- 加载课程列表中... --</option>
+        </select>
+
+        <button id="btn-plan" class="btn-plan" onclick="planPath()">
+            <i class="fa fa-rocket"></i> 规划最优路径
+        </button>
+        <button class="btn-clear" onclick="clearPath()">
+            <i class="fa fa-refresh"></i> 清除高亮
+        </button>
+
+        <div id="path-loading">
+            <i class="fa fa-spinner fa-spin"></i> 正在计算最优路径...
+        </div>
+        <div id="path-error"></div>
+
+        <div id="path-result">
+            <div id="cp-display">
+                <span class="cp-label">⚡ 关键学习路径</span>
+                <span id="cp-text"></span>
+                <div class="cp-stat" id="cp-stat"></div>
+            </div>
+            <div id="sem-plan"></div>
+        </div>
+    </div>
+
+    <!-- === 教学大纲入库面板 === -->
+    <div id="syllabus-panel" style="position: absolute; top: 100px; right: 20px; z-index: 10; background: rgba(255,255,255,0.95); border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); width: 330px; max-height: 80vh; overflow-y: auto;">
+        <div id="syl-toggle" style="padding: 14px 16px; cursor: pointer; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 10px 10px 0 0;">
+            <h5 style="margin:0;font-size:14px;"><i class="fa fa-cloud-upload"></i> 大纲动态入库 <i class="fa fa-chevron-down" style="float:right;"></i></h5>
+            <span style="font-size:10px;opacity:0.85;">上传教学大纲 → AI解析 → 自动入库</span>
+        </div>
+        <div id="syl-body" style="display:none;padding:14px 16px;">
+            <!-- Step 1: 上传 -->
+            <div class="syl-step">
+                <span id="syl-step1-icon" style="color:#999;">⏳</span>
+                <strong>Step 1: 选择文件</strong>
+                <div style="margin-top:6px;">
+                    <input type="file" id="syl-file-input" accept=".html,.htm,.docx,.pdf,.txt"
+                           style="width:100%;font-size:12px;margin-bottom:6px;">
+                    <button onclick="sylUpload()" class="btn-plan" style="font-size:13px;padding:5px;">
+                        <i class="fa fa-upload"></i> 上传并提取文本
+                    </button>
+                </div>
+                <div id="syl-text-length" style="font-size:11px;color:#999;margin-top:4px;"></div>
+                <div id="syl-text-preview" style="display:none;max-height:100px;overflow-y:auto;font-size:11px;background:#f8f8f8;padding:8px;border-radius:4px;margin-top:6px;white-space:pre-wrap;"></div>
+            </div>
+
+            <!-- Step 2: LLM 解析 -->
+            <div id="syl-step2" class="syl-step" style="display:none;margin-top:10px;border-top:1px solid #eee;padding-top:10px;">
+                <span id="syl-step2-icon" style="color:#999;">⏳</span>
+                <strong>Step 2: AI 智能解析</strong>
+                <button onclick="sylAnalyze()" class="btn-plan" style="font-size:13px;padding:5px;margin-top:6px;">
+                    <i class="fa fa-magic"></i> 调用 DeepSeek 解析
+                </button>
+                <div id="syl-step2-result" style="display:none;margin-top:8px;">
+                    <div id="syl-courses-preview"></div>
+                </div>
+            </div>
+
+            <!-- Step 3: 确认入库 -->
+            <div id="syl-step3" class="syl-step" style="display:none;margin-top:10px;border-top:1px solid #eee;padding-top:10px;">
+                <span id="syl-step3-icon" style="color:#999;">⏳</span>
+                <strong>Step 3: 确认入库</strong>
+                <button onclick="sylImport()" class="btn-plan" style="font-size:13px;padding:5px;margin-top:6px;">
+                    <i class="fa fa-database"></i> 确认导入 Neo4j
+                </button>
+            </div>
+
+            <!-- 状态消息 -->
+            <div id="syl-msg" style="display:none;margin-top:10px;padding:8px;border-radius:4px;font-size:12px;"></div>
+        </div>
+    </div>
+
+    <!-- 图例 -->
+    <div id="path-legend-bar">
+        <span class="ldot crit"></span> 最优路径节点
+        <span style="margin:0 10px;">|</span>
+        <span class="ldot pre"></span> 相关先修课
+        <span style="margin:0 10px;">|</span>
+        其余课程已隐藏
+    </div>
+</div>
+{% endblock %}
+
+{% block js %}
+<script src="{% static 'js/d3.min.js' %}"></script>
+<script src="{% static 'js/jquery.min.js' %}"></script>
+<script src="{% static 'js/modernizr-2.6.2.min.js' %}"></script>
+<script src="{% static 'js/graph.js' %}"></script>
+<script src="{% static 'js/path_plan.js' %}"></script>
+<script src="{% static 'js/syllabus_upload.js' %}"></script>
+<script>
+    $(function() {
+        // 绘制全量知识图谱
+        drawAllNodes();
+
+        // 从 Flask 加载课程列表填充下拉框
+        $.ajax({
+            url: 'http://127.0.0.1:5000/path/courses',
+            type: 'GET',
+            dataType: 'json',
+            crossDomain: true,
+            cache: false,
+            success: function(resp) {
+                var $sel = $('#target-course-select');
+                $sel.empty();
+                if (resp.code === '0000' && resp.data && resp.data.courses) {
+                    $sel.append('<option value="">-- 请选择目标课程 (' + resp.data.courses.length + '门) --</option>');
+                    resp.data.courses.forEach(function(c) {
+                        $sel.append('<option value="' + c + '">' + c + '</option>');
+                    });
+                } else {
+                    $sel.append('<option value="">-- 加载失败 --</option>');
+                }
+            },
+            error: function(xhr, status, err) {
+                console.log('AJAX /path/courses error:', status, err);
+                $('#target-course-select').html('<option value="">-- 连接失败(' + status + ')，请确认 Flask 已启动 --</option>');
+            }
+        });
+    });
+</script>
+{% endblock %}
+
+{% block lslide %}{% endblock %}
+{% block rslide %}{% endblock %}
+{% block footer %}{% endblock %}

@@ -1,0 +1,168 @@
+/*节点中的圆*/
+.nodes circle {
+    fill: rgba(108,164,108);
+    stroke: rgba(255,255,255);
+    stroke-width: 1.5px;
+}
+
+.links line {
+    stroke:black;
+}
+
+.nodes circle.inactive{
+    fill: rgba(108,164,108,.3);
+    stroke: rgba(255,255,255,.3);
+}
+
+.texts text.inactive
+{
+    display: none;
+}
+
+.links line.inactive{
+    display: none;
+}
+
+
+#search1 input {
+    padding: 0 42px 0 15px;
+    border-bottom: 2px solid transparent;
+    transition: 3s linear;
+    z-index: 2;
+    position: absolute;
+    top: 100px;
+    left: 20px;
+    color: #666;
+    border: none;
+    width: 200px;
+    height: 30px;
+    background-color: #cccccc;
+    -webkit-border-radius: 5px;
+    -moz-border-radius: 5px;
+    border-radius: 5px;
+}
+
+.texts text {
+    font-size: 13px;
+    color: black;
+}
+.texts text:hover {
+    cursor: pointer;
+}
+
+/*左下角显示课程详细信息的区域*/
+#info{
+    position: absolute;
+    top: 150px;
+    left: 20px;
+    width: 270px;
+    color:black;
+}
+
+/* ===== 学习路径规划 — 呼吸灯动画 ===== */
+
+/* 呼吸灯关键帧 */
+@keyframes breathe-cp {
+    0%, 100% {
+        fill: #ff4444;
+        stroke: #ff6666;
+        stroke-width: 2px;
+        filter: url(#glow-breath);
+        opacity: 1;
+    }
+    50% {
+        fill: #ff8888;
+        stroke: #ffaaaa;
+        stroke-width: 3px;
+        filter: url(#glow-strong);
+        opacity: 0.85;
+    }
+}
+
+/* 关键路径节点：红色脉冲光晕 + 放大 */
+.nodes circle.cp-node {
+    fill: #ff4444;
+    stroke: #ff6666;
+    stroke-width: 2px;
+    filter: url(#glow-breath);
+    animation: breathe-cp 1.5s ease-in-out infinite;
+    r: 22px;
+}
+
+/* 先修课 / 相关节点：半透明绿色 */
+.nodes circle.pre-node {
+    fill: rgba(108, 164, 108, 0.5);
+    stroke: rgba(108, 164, 108, 0.6);
+    stroke-width: 1px;
+}
+
+/* 关键路径文本：加粗红色 */
+.texts text.cp-text {
+    font-size: 14px;
+    font-weight: bold;
+    fill: #cc0000;
+    display: block;
+}
+
+/* 先修课文本 */
+.texts text.pre-text {
+    font-size: 12px;
+    fill: rgba(80, 120, 80, 0.7);
+    display: block;
+}
+
+/* 关键路径连线：红色加粗 */
+.links line.cp-edge {
+    stroke: #ff4444;
+    stroke-width: 3px;
+    stroke-dasharray: none;
+    opacity: 0.9;
+    filter: url(#glow-breath);
+}
+
+/* 先修课区域连线 */
+.links line.pre-edge {
+    stroke: rgba(108, 164, 108, 0.4);
+    stroke-width: 1px;
+}
+
+/* 节点悬停 */
+.nodes circle.cp-node:hover {
+    r: 25px;
+    cursor: pointer;
+}
+
+/* 结果面板入场动画 */
+#path-result {
+    animation: fadeInUp 0.4s ease-out;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== 教学大纲入库面板样式 ===== */
+.syl-step {
+    margin-bottom: 4px;
+}
+.syl-table {
+    width: 100%;
+    font-size: 11px;
+    border-collapse: collapse;
+    margin: 6px 0;
+}
+.syl-table th {
+    background: #f0f0f0;
+    padding: 4px 6px;
+    text-align: left;
+    font-weight: bold;
+    border-bottom: 2px solid #ddd;
+}
+.syl-table td {
+    padding: 3px 6px;
+    border-bottom: 1px solid #eee;
+}
+.syl-table tr:hover td {
+    background: #f8f8f8;
+}
