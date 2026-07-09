@@ -148,6 +148,18 @@ def main():
 
         return ResponseData(data=result).encode()
 
+    # 知识图谱完整性验证
+    @app.route('/path/validate')
+    def validate_graph():
+        report = path_planner.validate_graph()
+        return ResponseData(data=report).encode()
+
+    # 清除路径规划器缓存（在 syllabus/import 成功后自动调用，也可手动调用）
+    @app.route('/path/clear_cache', methods=["POST"])
+    def clear_path_cache():
+        path_planner.clear_cache()
+        return ResponseData(data={'status': 'ok', 'message': '缓存已清除'}).encode()
+
     # ===== 多模态教学大纲动态入库 API =====
 
     # Step 1: 上传文件，提取文本
@@ -251,6 +263,11 @@ def main():
 
         # 无环 → 安全导入
         imported = _import_to_neo4j(neo4j, courses, relationships)
+
+        # 清除路径规划器缓存，确保后续规划使用最新数据
+        if imported.get('status') == 'success':
+            path_planner.clear_cache()
+
         return ResponseData(data=imported).encode()
 
     app.run(debug=False)  # 关闭debug避免reloader干扰

@@ -1442,16 +1442,30 @@ var _cpNodes = {};
 
 function initGraph() {
     buildAdjacency();
-    // Populate course dropdown
+
     var sel = document.getElementById('target-course-select');
-    sel.innerHTML = '<option value="">-- 请选择目标课程 (' + COURSES.length + '门) --</option>';
-    var sortedNames = COURSES.map(function(c) { return c.name; }).sort();
-    sortedNames.forEach(function(name) {
-        var opt = document.createElement('option');
-        opt.value = name;
-        opt.textContent = name;
-        sel.appendChild(opt);
-    });
+    // 优先从 Flask 拉取实时课程列表
+    fetch('http://127.0.0.1:5000/path/courses')
+        .then(function(r) { return r.json(); })
+        .then(function(resp) {
+            if (resp.code === '0000' && resp.data && resp.data.courses) {
+                _fillDropdown(resp.data.courses);
+            } else {
+                _fillDropdown(COURSES.map(function(c) { return c.name; }));
+            }
+        })
+        .catch(function() {
+            _fillDropdown(COURSES.map(function(c) { return c.name; }));
+        });
+
+    function _fillDropdown(names) {
+        sel.innerHTML = '<option value="">-- 请选择目标课程 (' + names.length + '门) --</option>';
+        names.sort().forEach(function(name) {
+            var opt = document.createElement('option');
+            opt.value = name; opt.textContent = name;
+            sel.appendChild(opt);
+        });
+    }
 
     // Build nodes & edges
     nodes = COURSES.map(function(c) { return { name: c.name, description: c.details }; });
@@ -1607,25 +1621,40 @@ function planPath() {
     if (!target) { _showPathErr('请先选择目标课程'); return; }
 
     var btn = document.getElementById('btn-plan');
-    btn.disabled = true;
+    btn.disabled = true; btn.textContent = '⏳ 计算中...';
     document.getElementById('path-loading').style.display = 'block';
     document.getElementById('path-result').style.display = 'none';
     document.getElementById('path-error').style.display = 'none';
     document.getElementById('path-legend-bar').style.display = 'none';
+    clearPath();
 
-    setTimeout(function() {
-        var result = plan(target);
-        btn.disabled = false;
-        document.getElementById('path-loading').style.display = 'none';
-
-        if (result.exists) {
-            _showResult(result);
-            _highlightPath(result);
-            document.getElementById('path-legend-bar').style.display = 'block';
-        } else {
-            _showPathErr(result.error || '路径规划失败');
-        }
-    }, 100);
+    // 优先调用 Flask 后端获取实时结果
+    fetch('http://127.0.0.1:5000/path/plan?target_course=' + encodeURIComponent(target))
+        .then(function(resp) { return resp.json(); })
+        .then(function(resp) {
+            btn.disabled = false; btn.textContent = '🚀 规划最优路径';
+            document.getElementById('path-loading').style.display = 'none';
+            if (resp.code === '0000' && resp.data && resp.data.exists) {
+                _showResult(resp.data);
+                _highlightPath(resp.data);
+                document.getElementById('path-legend-bar').style.display = 'block';
+            } else {
+                var err = (resp.data && resp.data.error) || '路径规划失败';
+                // 后端失败回退本地
+                console.warn('Flask API 不可用，回退本地:', err);
+                var local = plan(target);
+                if (local.exists) { _showResult(local); _highlightPath(local); document.getElementById('path-legend-bar').style.display = 'block'; _showPathErr('⚠ 离线模式（数据非最新）'); }
+                else _showPathErr(local.error);
+            }
+        })
+        .catch(function(e) {
+            btn.disabled = false; btn.textContent = '🚀 规划最优路径';
+            document.getElementById('path-loading').style.display = 'none';
+            console.warn('无法连接 Flask，回退本地:', e.message);
+            var local = plan(target);
+            if (local.exists) { _showResult(local); _highlightPath(local); document.getElementById('path-legend-bar').style.display = 'block'; _showPathErr('⚠ 离线模式，请确认 Flask 端口5000已启动'); }
+            else _showPathErr(local.error);
+        });
 }
 
 function _showResult(data) {
@@ -1645,24 +1674,24 @@ function _showResult(data) {
 
 function _highlightPath(data) {
     _cpNodes = {};
-    data.critical_path.forEach(function(name) { _cpNodes[name] = true; });
+    if (data.critical_path) data.critical_path.forEach(function(name) { _cpNodes[name] = true; });
 
     var relNodes = {};
-    if (data.all_prerequisites) {
-        data.all_prerequisites.forEach(function(name) { relNodes[name] = 'pre'; });
-    }
-    relNodes[data.target] = 'target';
+    if (data.all_prerequisites) data.all_prerequisites.forEach(function(name) { relNodes[name] = 'pre'; });
+    if (data.target) relNodes[data.target] = 'target';
 
     var cpEdges = {};
-    for (var i = 0; i < data.critical_path.length - 1; i++) {
-        var from = data.critical_path[i];
-        var to = data.critical_path[i + 1];
+    var cp = data.critical_path || [];
+    for (var i = 0; i < cp.length - 1; i++) {
+        var from = cp[i], to = cp[i + 1];
         cpEdges[to + '|||' + from] = true;
         cpEdges[from + '|||' + to] = true;
     }
 
     var svg = window._svg || d3.select('#svg1');
-    svg.selectAll('.nodes circle').attr('class', function(d) {
+    var ns = svg.selectAll('.nodes circle');
+    if (ns.empty()) return;
+    ns.attr('class', function(d) {
         if (_cpNodes[d.name]) return 'cp-node';
         if (relNodes[d.name]) return 'pre-node';
         return 'inactive';
@@ -1684,11 +1713,14 @@ function _highlightPath(data) {
 function clearPath() {
     _cpNodes = {};
     var svg = window._svg || d3.select('#svg1');
-    svg.selectAll('.nodes circle').attr('class', '');
-    svg.selectAll('.texts text').attr('class', '');
-    svg.selectAll('.links line').attr('class', '');
-    document.getElementById('path-result').style.display = 'none';
-    document.getElementById('path-legend-bar').style.display = 'none';
+    var ns = svg.selectAll('.nodes circle');
+    if (!ns.empty()) {
+        ns.attr('class', '');
+        svg.selectAll('.texts text').attr('class', '');
+        svg.selectAll('.links line').attr('class', '');
+    }
+    var re = document.getElementById('path-result'); if (re) re.style.display = 'none';
+    var lb = document.getElementById('path-legend-bar'); if (lb) lb.style.display = 'none';
 }
 
 // ── Search Q&A ─────────────────────────────────────────────────────

@@ -51,43 +51,43 @@ body{font-family:"Microsoft YaHei","PingFang SC","Helvetica Neue",Arial,sans-ser
 .navbar .nav-links li a{text-decoration:none;color:#555;padding:8px 16px;border-radius:4px;font-size:14px;transition:all .3s;cursor:pointer}
 .navbar .nav-links li a:hover,.navbar .nav-links li a.active{color:#6aae7a;background:#f0f9f0}
 
-/* Page sections */
-.page-section{display:none;padding-top:60px;min-height:100vh}
+/* Page sections — 每页撑满一屏，不滚动 */
+.page-section{display:none;padding-top:60px;height:100vh;overflow:hidden;box-sizing:border-box}
 .page-section.active{display:block}
 
-/* HOME */
-#page-home .hero{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;padding:100px 20px 80px;text-align:center}
-#page-home .hero h1{font-size:42px;font-weight:900;margin-bottom:16px;letter-spacing:2px}
-#page-home .hero p{font-size:18px;opacity:.9;margin-bottom:30px}
-#page-home .hero .btn{display:inline-block;padding:12px 28px;margin:0 10px;border-radius:30px;font-size:14px;font-weight:bold;cursor:pointer;transition:all .3s;border:2px solid #fff;color:#fff;background:0 0}
+/* HOME — 全屏无滚动 */
+#page-home .hero{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;padding:60px 20px 50px;text-align:center}
+#page-home .hero h1{font-size:38px;font-weight:900;margin-bottom:12px;letter-spacing:2px}
+#page-home .hero p{font-size:16px;opacity:.9;margin-bottom:24px}
+#page-home .hero .btn{display:inline-block;padding:10px 24px;margin:0 8px;border-radius:30px;font-size:14px;font-weight:bold;cursor:pointer;transition:all .3s;border:2px solid #fff;color:#fff;background:0 0}
 #page-home .hero .btn:hover{background:#fff;color:#667eea}
 #page-home .hero .btn.primary{background:#fff;color:#667eea}
 #page-home .hero .btn.primary:hover{background:0 0;color:#fff}
-#page-home .features{display:flex;justify-content:center;gap:30px;padding:60px 40px;flex-wrap:wrap;max-width:1100px;margin:0 auto}
-#page-home .features .card{background:#fff;border-radius:12px;padding:30px;width:300px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,0.08);transition:transform .3s}
+#page-home .features{display:flex;justify-content:center;gap:24px;padding:40px 40px 30px;flex-wrap:wrap;max-width:1100px;margin:0 auto}
+#page-home .features .card{background:#fff;border-radius:12px;padding:24px;width:280px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,0.08);transition:transform .3s}
 #page-home .features .card:hover{transform:translateY(-5px)}
-#page-home .features .card .icon{font-size:48px;margin-bottom:16px}
-#page-home .features .card h3{font-size:18px;margin-bottom:10px;color:#333}
-#page-home .features .card p{font-size:13px;color:#888;line-height:1.6}
-#page-home .features .card a{display:inline-block;margin-top:14px;color:#6aae7a;font-weight:bold;font-size:13px;text-decoration:none;cursor:pointer}
-#page-home .about{text-align:center;padding:40px 20px 60px;color:#888;font-size:13px}
+#page-home .features .card .icon{font-size:40px;margin-bottom:12px}
+#page-home .features .card h3{font-size:16px;margin-bottom:8px;color:#333}
+#page-home .features .card p{font-size:12px;color:#888;line-height:1.5}
+#page-home .features .card a{display:inline-block;margin-top:10px;color:#6aae7a;font-weight:bold;font-size:12px;text-decoration:none;cursor:pointer}
+#page-home .about{text-align:center;padding:10px 20px;color:#888;font-size:12px}
 #page-home .about a{color:#6aae7a}
 
-/* GRAPH PAGE */
-#page-graph{text-align:center}
-#page-graph .graph-container{position:relative;display:inline-block;margin-top:20px}
+/* GRAPH PAGE — 全屏无滚动 */
+#page-graph{text-align:center;overflow:hidden}
+#page-graph .graph-container{position:relative;display:inline-block;margin-top:10px}
 .nodes circle{fill:rgba(108,164,108,1);stroke:rgba(255,255,255,1);stroke-width:1.5px}
 .links line{stroke:#000}
 .nodes circle.inactive{fill:rgba(108,164,108,.3);stroke:rgba(255,255,255,.3)}
 .texts text.inactive{display:none}
 .links line.inactive{display:none}
-#search1 input{padding:0 15px;border:none;z-index:15;position:absolute;top:30px;left:20px;color:#666;width:200px;height:30px;background:#ccc;border-radius:5px;font-size:13px;outline:0}
+#search1 input{padding:0 15px;border:none;z-index:5;position:absolute;top:10px;left:20px;color:#666;width:200px;height:30px;background:#ccc;border-radius:5px;font-size:13px;outline:0}
 #search1 input:focus{background:#e0e0e0}
 .texts text{font-size:13px;fill:#000}
 .texts text:hover{cursor:pointer}
-#info{position:absolute;top:160px;left:20px;width:270px;text-align:left;z-index:5}
-#info h4{font-size:14px;margin-bottom:6px}
-#info p{font-size:13px;color:#666;line-height:1.5}
+#info{position:absolute;top:50px;left:20px;width:270px;text-align:left;z-index:5;font-size:12px}
+#info h4{font-size:13px;margin-bottom:4px}
+#info p{font-size:12px;color:#666;line-height:1.4}
 
 /* Breathing animation */
 @keyframes breathe-cp{0%,100%{fill:#ff4444;stroke:#ff6666;stroke-width:2px;filter:url(#glow-breath);opacity:1}50%{fill:#ff8888;stroke:#ffaaaa;stroke-width:3px;filter:url(#glow-strong);opacity:.85}}
@@ -99,29 +99,29 @@ body{font-family:"Microsoft YaHei","PingFang SC","Helvetica Neue",Arial,sans-ser
 .links line.pre-edge{stroke:rgba(108,164,108,.4);stroke-width:1px}
 
 /* Path Planning Panel */
-#path-panel{position:absolute;top:100px;left:20px;z-index:10;background:rgba(255,255,255,.95);padding:16px 18px;border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,.15);width:310px;max-height:75vh;overflow-y:auto;text-align:left}
-#path-panel h5{color:#2c3e50;margin-bottom:10px;font-weight:bold;border-bottom:2px solid #5cb85c;padding-bottom:6px;font-size:14px}
-#path-panel .subtitle{font-size:11px;color:#999;margin-bottom:10px;display:block}
-#path-panel select{width:100%;margin-bottom:8px;font-size:13px;height:34px;border:1px solid #ddd;border-radius:4px;padding:4px}
-#path-panel .btn-plan{width:100%;background:#5cb85c;color:#fff;font-weight:bold;font-size:14px;padding:8px;border:none;border-radius:5px;cursor:pointer;transition:background .3s}
+#path-panel{position:absolute;top:70px;left:20px;z-index:10;background:rgba(255,255,255,.95);padding:12px 14px;border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,.15);width:280px;max-height:65vh;overflow-y:auto;text-align:left}
+#path-panel h5{color:#2c3e50;margin-bottom:8px;font-weight:bold;border-bottom:2px solid #5cb85c;padding-bottom:4px;font-size:13px}
+#path-panel .subtitle{font-size:10px;color:#999;margin-bottom:8px;display:block}
+#path-panel select{width:100%;margin-bottom:6px;font-size:12px;height:30px;border:1px solid #ddd;border-radius:4px;padding:3px}
+#path-panel .btn-plan{width:100%;background:#5cb85c;color:#fff;font-weight:bold;font-size:13px;padding:6px;border:none;border-radius:5px;cursor:pointer;transition:background .3s}
 #path-panel .btn-plan:hover{background:#449d44}
 #path-panel .btn-plan:disabled{background:#ccc;cursor:not-allowed}
-#path-panel .btn-clear{width:100%;margin-top:6px;background:0 0;border:1px solid #ddd;color:#888;font-size:12px;padding:6px;border-radius:4px;cursor:pointer}
+#path-panel .btn-clear{width:100%;margin-top:4px;background:0 0;border:1px solid #ddd;color:#888;font-size:11px;padding:4px;border-radius:4px;cursor:pointer}
 #path-panel .btn-clear:hover{background:#f5f5f5;color:#555}
-#path-loading{display:none;text-align:center;color:#5cb85c;margin:8px 0;font-size:13px}
-#path-error{display:none;color:#d9534f;font-size:12px;margin-top:6px}
-#path-result{display:none;margin-top:12px;animation:fadeInUp .4s ease-out}
+#path-loading{display:none;text-align:center;color:#5cb85c;margin:6px 0;font-size:12px}
+#path-error{display:none;color:#d9534f;font-size:11px;margin-top:4px}
+#path-result{display:none;margin-top:8px;animation:fadeInUp .4s ease-out}
 @keyframes fadeInUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-#cp-display{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;padding:10px 12px;border-radius:8px;margin-bottom:10px;font-size:12px;line-height:1.7}
-#cp-display .cp-arrow{color:#ffd700;font-weight:bold;margin:0 3px}
-#cp-display .cp-label{font-size:10px;opacity:.85;display:block;margin-bottom:3px}
-#cp-display .cp-stat{font-size:11px;margin-top:4px;opacity:.9}
-#sem-plan .sem-item{background:#f8f9fa;border-left:4px solid #5cb85c;padding:6px 10px;margin-bottom:5px;border-radius:0 5px 5px 0;font-size:12px;transition:all .3s}
-#sem-plan .sem-item:hover{background:#e8f5e9;transform:translateX(3px)}
-#sem-plan .sem-num{font-weight:bold;color:#5cb85c;font-size:13px}
+#cp-display{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;padding:8px 10px;border-radius:8px;margin-bottom:8px;font-size:11px;line-height:1.6}
+#cp-display .cp-arrow{color:#ffd700;font-weight:bold;margin:0 2px}
+#cp-display .cp-label{font-size:9px;opacity:.85;display:block;margin-bottom:2px}
+#cp-display .cp-stat{font-size:10px;margin-top:3px;opacity:.9}
+#sem-plan .sem-item{background:#f8f9fa;border-left:3px solid #5cb85c;padding:4px 8px;margin-bottom:4px;border-radius:0 4px 4px 0;font-size:11px;transition:all .3s}
+#sem-plan .sem-item:hover{background:#e8f5e9;transform:translateX(2px)}
+#sem-plan .sem-num{font-weight:bold;color:#5cb85c;font-size:12px}
 
 /* Syllabus Upload Panel */
-#syl-panel{position:absolute;top:100px;right:20px;z-index:10;background:rgba(255,255,255,.95);border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,.15);width:330px;max-height:80vh;overflow-y:auto;text-align:left}
+#syl-panel{position:absolute;top:70px;right:20px;z-index:10;background:rgba(255,255,255,.95);border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,.15);width:280px;max-height:65vh;overflow-y:auto;text-align:left}
 #syl-toggle{padding:14px 16px;cursor:pointer;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;border-radius:10px 10px 0 0;user-select:none}
 #syl-toggle h5{margin:0;font-size:14px}
 #syl-toggle .chevron{float:right;transition:transform .3s}
@@ -149,8 +149,8 @@ body{font-family:"Microsoft YaHei","PingFang SC","Helvetica Neue",Arial,sans-ser
 #path-legend-bar .ldot.pre{background:rgba(108,164,108,.5)}
 @keyframes ldBreathe{0%,100%{box-shadow:0 0 4px #ff4444}50%{box-shadow:0 0 16px #ff4444,0 0 24px #ff2222}}
 
-/* LOGIN / REGISTER PAGES */
-#page-login,#page-register{display:flex;align-items:center;justify-content:center;min-height:100vh;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%)}
+/* LOGIN / REGISTER — 居中全屏 */
+#page-login,#page-register{align-items:center;justify-content:center;height:100vh;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%)}
 #page-login.active,#page-register.active{display:flex}
 .auth-card{background:#fff;border-radius:16px;padding:40px 36px;width:380px;max-width:90%;box-shadow:0 10px 50px rgba(0,0,0,.25)}
 .auth-card h2{text-align:center;margin-bottom:24px;color:#333;font-size:24px}
@@ -164,8 +164,8 @@ body{font-family:"Microsoft YaHei","PingFang SC","Helvetica Neue",Arial,sans-ser
 .auth-card .switch a{color:#6aae7a;cursor:pointer;font-weight:bold}
 .auth-card .err-msg{display:none;color:#d9534f;font-size:12px;margin-bottom:12px;text-align:center}
 
-/* SEARCH PAGE */
-#page-search{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh}
+/* SEARCH PAGE — 全屏 */
+#page-search{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;padding-top:0}
 #page-search.active{display:flex}
 #page-search .search-box{text-align:center;width:100%;max-width:600px;padding:0 20px}
 #page-search .search-box h2{color:#fff;font-size:32px;margin-bottom:30px;font-weight:300;letter-spacing:2px}
@@ -365,46 +365,33 @@ body{font-family:"Microsoft YaHei","PingFang SC","Helvetica Neue",Arial,sans-ser
 const COURSES = ''' + courses_json + r''';
 const PREREQUISITES = ''' + prereqs_json + r''';
 
-// Dynamic storage for imported courses (survives imports)
-var _dynamicCourses = [];
-var _dynamicPrereqs = [];
-
-function getAllCourses() { return COURSES.concat(_dynamicCourses); }
-function getAllPrereqs() { return PREREQUISITES.concat(_dynamicPrereqs); }
+// 静态数据（大纲入库走 Flask → Neo4j，不再本地存储）
+function getAllCourses() { return COURSES; }
+function getAllPrereqs() { return PREREQUISITES; }
 
 // ═══════════════════════════════════════════════════════════════════
-// API KEY MANAGEMENT
+// API KEY — 由 Flask 后端管理（配置在 BackEnd/setting.py 或环境变量）
+// 前端不再直接调 DeepSeek API
 // ═══════════════════════════════════════════════════════════════════
-var _apiKey = '';
-try { _apiKey = localStorage.getItem('ds_api_key') || ''; } catch(e) {}
-
-function promptApiKey(callback) {
-    if (_apiKey) { callback(_apiKey); return; }
-    document.getElementById('api-modal').classList.add('active');
-    document.getElementById('api-key-input').focus();
-    window._apiCallback = callback;
-}
-function saveApiKey() {
-    var key = document.getElementById('api-key-input').value.trim();
-    if (key) {
-        _apiKey = key;
-        if (document.getElementById('api-save-check').checked) {
-            try { localStorage.setItem('ds_api_key', key); } catch(e) {}
-        }
-    }
-    document.getElementById('api-modal').classList.remove('active');
-    if (window._apiCallback) { window._apiCallback(_apiKey); window._apiCallback = null; }
-}
-function closeApiModal() {
-    document.getElementById('api-modal').classList.remove('active');
-    if (window._apiCallback) { window._apiCallback(''); window._apiCallback = null; }
-}
 
 // ═══════════════════════════════════════════════════════════════════
-// AUTH (localStorage-based)
+// AUTH (localStorage + 内存降级)
 // ═══════════════════════════════════════════════════════════════════
 var _currentUser = null;
-try { _currentUser = localStorage.getItem('lp_user'); } catch(e) {}
+var _storageOK = false;
+var _memUsers = {};  // 内存降级存储
+
+// 检测 localStorage 是否可用（file:// 下部分浏览器会禁止）
+try {
+    var _testKey = '__lp_test__' + Date.now();
+    localStorage.setItem(_testKey, '1');
+    localStorage.removeItem(_testKey);
+    _storageOK = true;
+    _currentUser = localStorage.getItem('lp_user');
+} catch(e) {
+    _storageOK = false;
+    console.warn('localStorage 不可用（file:// 协议限制），使用内存存储（关闭页面后数据丢失）');
+}
 
 function refreshNav() {
     var loggedIn = !!_currentUser;
@@ -423,7 +410,17 @@ function refreshNav() {
 }
 
 function getUsers() {
-    try { return JSON.parse(localStorage.getItem('lp_users') || '{}'); } catch(e) { return {}; }
+    if (_storageOK) {
+        try { return JSON.parse(localStorage.getItem('lp_users') || '{}'); } catch(e) { return {}; }
+    }
+    return _memUsers;
+}
+
+function saveUsers(users) {
+    if (_storageOK) {
+        try { localStorage.setItem('lp_users', JSON.stringify(users)); } catch(e) {}
+    }
+    _memUsers = users;
 }
 
 function doRegister() {
@@ -445,10 +442,18 @@ function doRegister() {
     if (users[u]) { errEl.textContent = '用户名已存在'; errEl.style.display = 'block'; return; }
 
     users[u] = { password: p, createdAt: new Date().toISOString() };
-    try { localStorage.setItem('lp_users', JSON.stringify(users)); } catch(e) {}
+    saveUsers(users);
     _currentUser = u;
-    try { localStorage.setItem('lp_user', u); } catch(e) {}
+    if (_storageOK) {
+        try { localStorage.setItem('lp_user', u); } catch(e) {}
+    }
     errEl.style.display = 'none';
+    uEl.value = ''; pEl.value = ''; p2El.value = '';
+
+    if (!_storageOK) {
+        errEl.textContent = '⚠ 注册成功！但浏览器限制了本地存储，关闭页面后需重新注册';
+        errEl.style.display = 'block';
+    }
     refreshNav();
     showPage('page-home');
 }
@@ -469,17 +474,20 @@ function doLogin() {
     if (users[u].password !== p) { errEl.textContent = '密码错误'; errEl.style.display = 'block'; return; }
 
     _currentUser = u;
-    try { localStorage.setItem('lp_user', u); } catch(e) {}
+    if (_storageOK) {
+        try { localStorage.setItem('lp_user', u); } catch(e) {}
+    }
     errEl.style.display = 'none';
-    uEl.value = '';
-    pEl.value = '';
+    uEl.value = ''; pEl.value = '';
     refreshNav();
     showPage('page-home');
 }
 
 function logout() {
     _currentUser = null;
-    try { localStorage.removeItem('lp_user'); } catch(e) {}
+    if (_storageOK) {
+        try { localStorage.removeItem('lp_user'); } catch(e) {}
+    }
     refreshNav();
     showPage('page-home');
 }
@@ -559,7 +567,7 @@ function sylSetIcon(step, state) {
     if (el) el.textContent = icons[state]||icons.wait;
 }
 
-// Step 1: Upload & extract text
+// Step 1: 上传文件到 Flask 后端提取文本
 function sylUpload() {
     var fileInput = document.getElementById('syl-file-input');
     var file = fileInput.files[0];
@@ -571,250 +579,148 @@ function sylUpload() {
     }
 
     sylSetIcon(1,'loading');
-    sylShowMsg('正在提取文本...','info');
+    sylShowMsg('正在上传并提取文本...','info');
 
-    var reader = new FileReader();
-    reader.onload = function(e) {
-        var bytes = new Uint8Array(e.target.result);
+    var formData = new FormData();
+    formData.append('file', file);
 
-        if (ext === 'txt') {
-            _sylTextFull = new TextDecoder('utf-8').decode(bytes);
-            _onTextReady(file.name, _sylTextFull);
-        } else if (ext === 'html' || ext === 'htm') {
-            _sylTextFull = new TextDecoder('utf-8').decode(bytes);
-            // Strip HTML tags using DOMParser
-            var doc = new DOMParser().parseFromString(_sylTextFull, 'text/html');
-            var scripts = doc.querySelectorAll('script,style,meta,link');
-            scripts.forEach(function(s){s.remove()});
-            _sylTextFull = (doc.body?doc.body.textContent:doc.documentElement.textContent)||_sylTextFull;
-            _sylTextFull = _sylTextFull.replace(/\n{3,}/g,'\n\n').trim();
-            _onTextReady(file.name, _sylTextFull);
-        } else if (ext === 'docx') {
-            if (typeof mammoth === 'undefined') {
-                sylShowMsg('mammoth.js 未加载，请检查网络','err'); return;
-            }
-            mammoth.extractRawText({arrayBuffer: bytes.buffer})
-                .then(function(result){ _sylTextFull = result.value; _onTextReady(file.name, _sylTextFull); })
-                .catch(function(err){ sylShowMsg('DOCX解析失败: '+err,'err'); sylSetIcon(1,'error'); });
-        } else if (ext === 'pdf') {
-            if (typeof pdfjsLib === 'undefined') {
-                sylShowMsg('pdf.js 未加载，请检查网络','err'); return;
-            }
-            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-            pdfjsLib.getDocument({data: bytes.buffer}).promise
-                .then(function(pdf){
-                    var pages = [];
-                    var promises = [];
-                    for (var i=1; i<=pdf.numPages; i++) {
-                        promises.push(pdf.getPage(i).then(function(page){
-                            return page.getTextContent().then(function(content){
-                                var texts = content.items.map(function(it){return it.str});
-                                pages.push(texts.join(' '));
-                            });
-                        }));
-                    }
-                    return Promise.all(promises).then(function(){return pages.join('\n\n')});
-                })
-                .then(function(text){ _sylTextFull = text; _onTextReady(file.name, _sylTextFull); })
-                .catch(function(err){ sylShowMsg('PDF解析失败: '+err,'err'); sylSetIcon(1,'error'); });
+    fetch('http://127.0.0.1:5000/syllabus/upload', {
+        method: 'POST',
+        body: formData
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(resp){
+        if (resp.code === '0000' && resp.data) {
+            _sylTextFull = resp.data.text_full || resp.data.text_preview || '';
+            document.getElementById('syl-preview').textContent = (resp.data.text_preview || _sylTextFull).substring(0, 2000);
+            document.getElementById('syl-preview').style.display = 'block';
+            sylSetIcon(1,'done');
+            sylShowMsg('文本提取成功！共 '+resp.data.text_length+' 字符','ok');
+            document.getElementById('syl-step2').style.display = 'block';
+        } else {
+            sylSetIcon(1,'error');
+            sylShowMsg((resp.data && resp.data.error) || '上传失败','err');
         }
-    };
-
-    if (ext === 'docx' || ext === 'pdf') {
-        reader.readAsArrayBuffer(file);
-    } else {
-        reader.readAsArrayBuffer(file);
-    }
+    })
+    .catch(function(err){
+        sylSetIcon(1,'error');
+        sylShowMsg('无法连接后端 (端口5000): '+err.message,'err');
+    });
 }
 
-function _onTextReady(filename, text) {
-    document.getElementById('syl-preview').textContent = text.substring(0, 2000);
-    document.getElementById('syl-preview').style.display = 'block';
-    sylSetIcon(1,'done');
-    sylShowMsg('文本提取成功！共 '+text.length+' 字符','ok');
-    document.getElementById('syl-step2').style.display = 'block';
-}
-
-// Step 2: Parse courses (Try LLM first, fallback to regex)
+// Step 2: 调用 Flask 后端 LLM 解析
 function sylAnalyze() {
     if (!_sylTextFull) { sylShowMsg('请先上传文件','warn'); return; }
     sylSetIcon(2,'loading');
-    sylShowMsg('正在解析...','info');
+    sylShowMsg('正在 AI 解析...','info');
     document.getElementById('syl-step2-result').style.display = 'none';
 
-    if (_apiKey) {
-        _sylAnalyzeLLM(_sylTextFull);
-    } else {
-        // Try prompt for API key, fallback to regex
-        promptApiKey(function(key) {
-            if (key) {
-                _sylAnalyzeLLM(_sylTextFull);
-            } else {
-                _sylParsed = _regexParse(_sylTextFull);
-                _onAnalyzeReady(_sylParsed);
-            }
-        });
-    }
-}
-
-function _sylAnalyzeLLM(text) {
-    var maxChars = 30000;
-    var truncated = text.length > maxChars ? text.substring(0, maxChars) + '\n[截断]' : text;
-
-    fetch('https://api.deepseek.com/chat/completions', {
+    fetch('http://127.0.0.1:5000/syllabus/analyze', {
         method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + _apiKey
-        },
-        body: JSON.stringify({
-            model: 'deepseek-chat',
-            messages: [
-                {role:'system', content: '你是教学大纲解析专家。从文本中提取课程结构化信息。输出纯JSON: {"courses":[{"name":"课程名","english_name":"","id":"","credit":"","credit_hour":"","semester":"","optional":"n","teacher":"","details":""}],"relationships":[{"course":"后修课程名","prerequisite":"先修课程名"}]}。规则: 1.识别所有课程 2.提取字段(名称/编号/英文名/学分/学时/学期/选修必修/教师/描述) 3.识别先修关系(先修课程/预修课程/前置课程后) 4.缺字段留空 5.课程名用中文全称 6.输出合法JSON'},
-                {role:'user', content: '请解析以下教学大纲：\n\n'+truncated}
-            ],
-            temperature: 0.1,
-            max_tokens: 4096
-        })
-    }).then(function(r){return r.json()})
-    .then(function(data){
-        var content = data.choices[0].message.content;
-        // Try to parse JSON
-        var result = null;
-        try { result = JSON.parse(content); } catch(e) {
-            var m = content.match(/```(?:json)?\s*\n?(.*?)\n?```/s) || content.match(/\{.*\}/s);
-            if (m) { try { result = JSON.parse(m[1]||m[0]); } catch(e2) {} }
-        }
-        if (result && result.courses) {
-            _sylParsed = _validateResult(result);
-            _onAnalyzeReady(_sylParsed);
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({text_content: _sylTextFull})
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(resp){
+        if (resp.code === '0000' && resp.data && resp.data.courses) {
+            _sylParsed = resp.data;
+            document.getElementById('syl-step2-result').innerHTML = _renderParseResult(_sylParsed);
+            document.getElementById('syl-step2-result').style.display = 'block';
+            sylSetIcon(2,'done');
+            sylShowMsg('解析完成！识别 '+_sylParsed.courses.length+' 门课程、'+
+                (_sylParsed.relationships||[]).length+' 条关系','ok');
+            document.getElementById('syl-step3').style.display = 'block';
         } else {
-            sylShowMsg('LLM返回格式异常，回退到正则解析','warn');
-            _sylParsed = _regexParse(_sylTextFull);
-            _onAnalyzeReady(_sylParsed);
+            sylSetIcon(2,'error');
+            sylShowMsg((resp.data && resp.data.error) || 'AI 解析失败（需配置 DeepSeek API Key）','err');
         }
-    }).catch(function(err){
-        sylShowMsg('DeepSeek API调用失败('+err.message+')，回退到正则解析','warn');
-        _sylParsed = _regexParse(_sylTextFull);
-        _onAnalyzeReady(_sylParsed);
+    })
+    .catch(function(err){
+        sylSetIcon(2,'error');
+        sylShowMsg('无法连接后端: '+err.message,'err');
     });
 }
 
-function _validateResult(result) {
-    var courses = (result.courses||[]).filter(function(c){return c&&c.name});
-    var names = {};
-    var validCourses = [];
-    courses.forEach(function(c){
-        if (!c.name||names[c.name]) return;
-        names[c.name] = true;
-        validCourses.push({
-            name: String(c.name||'').trim(),
-            english_name: String(c.english_name||'').trim(),
-            id: String(c.id||'').trim(),
-            credit: String(c.credit||'').trim(),
-            credit_hour: String(c.credit_hour||'').trim(),
-            semester: String(c.semester||'').trim(),
-            optional: (String(c.optional||'n').toLowerCase()==='y'||String(c.optional||'').indexOf('选')>=0)?'y':'n',
-            teacher: String(c.teacher||'').trim(),
-            details: String(c.details||'').trim()
-        });
-    });
-    var validRels = [];
-    (result.relationships||[]).forEach(function(r){
-        if (r.course&&r.prerequisite&&names[r.course]&&names[r.prerequisite]&&r.course!==r.prerequisite) {
-            validRels.push({course: r.course, prerequisite: r.prerequisite});
-        }
-    });
-    return {courses: validCourses, relationships: validRels};
-}
+// Step 3: 调用 Flask 后端入库 (含环检测)
+function sylImport() {
+    if (!_sylParsed) { sylShowMsg('请先完成解析','warn'); return; }
+    var courses = _sylParsed.courses;
+    var rels = _sylParsed.relationships||[];
 
-// Client-side regex parser (ported from llm_extractor.py)
-function _regexParse(text) {
-    text = text.replace(/\r/g,'\n').replace(/\n{3,}/g,'\n\n');
-    var courses = [];
-    var relationships = [];
+    if (!confirm('确认导入 '+courses.length+' 门课程及 '+rels.length+' 条关系到 Neo4j？')) return;
 
-    // Find course names from numbered headings
-    var headingRe = /[一二三四五六七八九十\d]+[、.]\s*([^\n]{2,40}?)\s*(?:\n|$)/g;
-    var courseNames = [];
-    var m;
-    while ((m = headingRe.exec(text)) !== null) {
-        var name = m[1].trim();
-        var skipWords = ['适用','制定','学院','前言','目录','说明','总则'];
-        if (!skipWords.some(function(w){return name.indexOf(w)>=0}) && name.length>=2 && courseNames.indexOf(name)<0) {
-            courseNames.push(name);
-        }
-    }
-    if (!courseNames.length) return {courses:[],relationships:[]};
+    sylSetIcon(3,'loading');
+    sylShowMsg('正在环检测并导入 Neo4j...','info');
 
-    // Parse field rows (key | value format)
-    var fieldRows = [];
-    text.split('\n').forEach(function(line){
-        line = line.trim();
-        if (line.indexOf('|')>=0 && !line.startsWith('━')) {
-            var parts = line.split('|');
-            if (parts.length>=2) {
-                var k = parts[0].trim(), v = parts[1].trim();
-                if (k&&v) fieldRows.push([k,v]);
-            }
-        }
-    });
-
-    var FIELDS_PER = 7;
-    var numCourses = Math.min(courseNames.length, Math.floor(fieldRows.length/FIELDS_PER));
-
-    for (var i=0; i<numCourses; i++) {
-        var info = {name:courseNames[i],english_name:'',id:'',credit:'',credit_hour:'',semester:'',optional:'n',teacher:'',details:'',_prereqs:[]};
-        var start = i*FIELDS_PER;
-        for (var j=0; j<FIELDS_PER&&(start+j)<fieldRows.length; j++) {
-            var key = fieldRows[start+j][0], val = fieldRows[start+j][1];
-            if (key.indexOf('编号')>=0) info.id = val;
-            else if (key.indexOf('英文')>=0) info.english_name = val;
-            else if (key.indexOf('学分')>=0||key.indexOf('学时')>=0) {
-                var cm = val.match(/(\d+)\s*学分/); if(cm)info.credit=cm[1];
-                var hm = val.match(/(\d+)\s*学时/); if(hm)info.credit_hour=hm[1];
-                var dm = val.match(/^(\d+)\s*[\/\、]\s*(\d+)/); if(dm){if(!info.credit)info.credit=dm[1];if(!info.credit_hour)info.credit_hour=dm[2]}
-            } else if (key.indexOf('性质')>=0||key.indexOf('选修')>=0||key.indexOf('必修')>=0) {
-                info.optional = val.indexOf('选')>=0?'y':'n';
-            } else if (key.indexOf('学期')>=0) {
-                var sm = val.match(/(\d+)/); if(sm)info.semester=sm[1];
-            } else if (key.indexOf('教师')>=0) {
-                info.teacher = val;
-            } else if (key.indexOf('先修')>=0||key.indexOf('预修')>=0||key.indexOf('前置')>=0) {
-                if (val&&['无','—','-','/'].indexOf(val)<0) {
-                    val.split(/[、,，\s]+/).forEach(function(n){n=n.trim().replace(/课程$/,'');if(n.length>=2)info._prereqs.push(n)});
+    fetch('http://127.0.0.1:5000/syllabus/import', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({courses: courses, relationships: rels})
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(resp){
+        if (resp.code === '0000' && resp.data) {
+            var data = resp.data;
+            if (data.status === 'warning') {
+                sylSetIcon(3,'error');
+                var warnMsg = '⚠️ 检测到逻辑循环！\n';
+                (data.cycles||[]).forEach(function(c){warnMsg+='🔴 环: '+c.join(' → ')+'\n'});
+                warnMsg+='\n✅ 安全: '+(data.safe_relationships||[]).length+' 条\n';
+                warnMsg+='❌ 阻止: '+(data.blocked_relationships||[]).length+' 条\n\n是否只导入安全的？';
+                if (confirm(warnMsg)) {
+                    // 只导入安全的关系
+                    fetch('http://127.0.0.1:5000/syllabus/import', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({courses: courses, relationships: data.safe_relationships||[]})
+                    })
+                    .then(function(r2){ return r2.json(); })
+                    .then(function(resp2){
+                        if (resp2.code==='0000' && resp2.data && resp2.data.status==='success') {
+                            sylSetIcon(3,'done');
+                            sylShowMsg('✅ 安全导入完成！课程:'+(resp2.data.imported_courses||0)+' 关系:'+(resp2.data.imported_relationships||0),'ok');
+                            _onImportDone();
+                        }
+                    });
+                } else {
+                    sylShowMsg('导入已取消','warn');
                 }
+            } else if (data.status === 'success') {
+                sylSetIcon(3,'done');
+                sylShowMsg('✅ 导入成功！课程:'+data.imported_courses+' 关系:'+data.imported_relationships,'ok');
+                _onImportDone();
             }
+        } else {
+            sylSetIcon(3,'error');
+            sylShowMsg((resp.data && resp.data.error) || '导入失败','err');
         }
-        courses.push(info);
-    }
-
-    // Extract descriptions
-    courses.forEach(function(c){
-        var nameEsc = c.name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-        var dm = text.match(new RegExp(nameEsc+'\\s*\\n(?:课程简介\\s*\\n)?(.+?)(?=\\n[一二三四五六七八九十\\d]+[、.]|\\n课程编号|\\Z)','s'));
-        if (dm) { var d=dm[1].trim(); c.details = d.length>300?d.substring(0,300)+'...':d; }
+    })
+    .catch(function(err){
+        sylSetIcon(3,'error');
+        sylShowMsg('无法连接后端: '+err.message,'err');
     });
-
-    // Build relationships
-    var nameSet = {};
-    courses.forEach(function(c){nameSet[c.name]=true});
-    courses.forEach(function(c){
-        (c._prereqs||[]).forEach(function(pre){
-            if (nameSet[pre]) relationships.push({course: c.name, prerequisite: pre});
-        });
-        delete c._prereqs;
-    });
-
-    return {courses:courses,relationships:relationships,_parser:'regex'};
 }
 
-function _onAnalyzeReady(data) {
-    document.getElementById('syl-step2-result').innerHTML = _renderParseResult(data);
-    document.getElementById('syl-step2-result').style.display = 'block';
-    sylSetIcon(2,'done');
-    sylShowMsg('解析完成！识别 '+data.courses.length+' 门课程、'+(data.relationships||[]).length+' 条关系','ok');
-    document.getElementById('syl-step3').style.display = 'block';
+function _onImportDone() {
+    // 清除后端缓存，刷新课程列表和图谱
+    fetch('http://127.0.0.1:5000/path/clear_cache', {method: 'POST'}).catch(function(){});
+    // 重新加载课程下拉框
+    fetch('http://127.0.0.1:5000/path/courses')
+        .then(function(r){return r.json()})
+        .then(function(resp){
+            if (resp.code==='0000' && resp.data && resp.data.courses) {
+                _populateDropdown(resp.data.courses);
+            }
+        }).catch(function(){});
+    // 重置导入状态
+    _sylTextFull = ''; _sylParsed = null;
+    document.getElementById('syl-file-input').value = '';
+    document.getElementById('syl-preview').style.display = 'none';
+    document.getElementById('syl-step2').style.display = 'none';
+    document.getElementById('syl-step3').style.display = 'none';
+    document.getElementById('syl-step2-result').style.display = 'none';
+    ['1','2','3'].forEach(function(s){sylSetIcon(s,'wait')});
+    clearPath();
 }
 
 function _renderParseResult(data) {
@@ -829,186 +735,12 @@ function _renderParseResult(data) {
         h+='<h6 style="color:#5cb85c;margin-top:10px">🔗 先修关系 ('+data.relationships.length+'条)</h6>';
         h+='<table class="syl-table"><tr><th>后修课程</th><th style="text-align:center">←</th><th>先修课程</th></tr>';
         data.relationships.forEach(function(r){
-            h+='<tr><td>'+r.course+'</td><td style="text-align:center;color:#d9534f">←</td><td>'+r.prerequisite+'</td></tr>';
+            var courseName = r.course || ''; var preName = r.prerequisite || '';
+            h+='<tr><td>'+courseName+'</td><td style="text-align:center;color:#d9534f">←</td><td>'+preName+'</td></tr>';
         });
         h+='</table>';
     }
     return h;
-}
-
-// Step 3: Import with cycle detection
-function sylImport() {
-    if (!_sylParsed) { sylShowMsg('请先完成解析','warn'); return; }
-    var courses = _sylParsed.courses;
-    var rels = _sylParsed.relationships||[];
-
-    if (!confirm('确认导入 '+courses.length+' 门课程及 '+rels.length+' 条关系？')) return;
-
-    sylSetIcon(3,'loading');
-    sylShowMsg('正在环检测并导入...','info');
-
-    // Get existing edges (prerequisite -> course direction)
-    var existingEdges = [];
-    getAllPrereqs().forEach(function(p){
-        existingEdges.push([p.prereq, p.course]);
-    });
-
-    // New edges: prerequisite -> course
-    var newEdges = rels.map(function(r){return [r.prerequisite, r.course]});
-
-    // Get existing course names
-    var existingNames = {};
-    getAllCourses().forEach(function(c){existingNames[c.name]=true});
-    courses.forEach(function(c){existingNames[c.name]=true});
-    var allNames = Object.keys(existingNames);
-
-    var cycleResult = _detectCycles(allNames, existingEdges, newEdges);
-
-    if (cycleResult.has_cycle) {
-        var warnMsg = '⚠️ 检测到逻辑循环！\n\n';
-        cycleResult.cycles.forEach(function(c){warnMsg+='🔴 环: '+c.join(' → ')+'\n'});
-        warnMsg+='\n✅ 安全: '+cycleResult.safe_edges.length+' 条\n❌ 阻止: '+cycleResult.blocked_edges.length+' 条\n\n只导入安全的？';
-        if (confirm(warnMsg)) {
-            // Convert safe edges back to relationships
-            var safeRels = cycleResult.safe_edges.map(function(e){return {course:e[1],prerequisite:e[0]}});
-            _doImport(courses, safeRels);
-        }
-        sylSetIcon(3,'error');
-        sylShowMsg('部分关系因逻辑循环被阻止','warn');
-    } else {
-        _doImport(courses, rels);
-        sylSetIcon(3,'done');
-        sylShowMsg('✅ 导入成功！课程:'+courses.length+' 关系:'+rels.length,'ok');
-    }
-}
-
-function _doImport(newCourses, newRels) {
-    // Append courses (skip duplicates)
-    var existingNames = {};
-    getAllCourses().forEach(function(c){existingNames[c.name]=true});
-    newCourses.forEach(function(c){
-        if (!existingNames[c.name]) {
-            _dynamicCourses.push({
-                name: c.name,
-                id_num: c.id||'',
-                englishName: c.english_name||'',
-                credit: c.credit||'',
-                creditHour: c.credit_hour||'',
-                optional: c.optional||'n',
-                semester: c.semester||'',
-                details: c.details||'',
-                teacher: c.teacher||''
-            });
-            existingNames[c.name] = true;
-        }
-    });
-
-    // Append relationships (skip duplicates)
-    var existingRels = {};
-    getAllPrereqs().forEach(function(p){existingRels[p.course+'|||'+p.prereq]=true});
-    newRels.forEach(function(r){
-        var key = r.course+'|||'+r.prerequisite;
-        if (!existingRels[key]) {
-            _dynamicPrereqs.push({course: r.course, prereq: r.prerequisite});
-            existingRels[key] = true;
-        }
-    });
-
-    // Rebuild and re-render graph
-    _rebuildGraph();
-
-    // Reset syllabus state
-    _sylTextFull = '';
-    _sylParsed = null;
-    document.getElementById('syl-file-input').value = '';
-    document.getElementById('syl-preview').style.display = 'none';
-    document.getElementById('syl-step2').style.display = 'none';
-    document.getElementById('syl-step3').style.display = 'none';
-    document.getElementById('syl-step2-result').style.display = 'none';
-    ['1','2','3'].forEach(function(s){sylSetIcon(s,'wait')});
-
-    setTimeout(function(){
-        if (confirm('导入完成！节点已增加。是否刷新？')) {
-            // Just reset highlight
-            clearPath();
-        }
-    },500);
-}
-
-// ═══════════════════════════════════════════════════════════════════
-// CYCLE DETECTION (ported from py)
-// ═══════════════════════════════════════════════════════════════════
-function _detectCycles(courseNames, existingEdges, newEdges) {
-    var allEdges = existingEdges.concat(newEdges);
-    var adj = {};
-    var allNodes = {};
-    courseNames.forEach(function(n){allNodes[n]=true});
-    allEdges.forEach(function(e){allNodes[e[0]]=true;allNodes[e[1]]=true});
-
-    Object.keys(allNodes).forEach(function(n){adj[n]=[]});
-    allEdges.forEach(function(e){
-        if (!adj[e[0]]) adj[e[0]]=[];
-        adj[e[0]].push(e[1]);
-    });
-
-    var WHITE=0,GRAY=1,BLACK=2;
-    var color={}, parent={}, allCycles=[];
-    Object.keys(allNodes).forEach(function(n){color[n]=WHITE});
-
-    function dfs(node) {
-        color[node]=GRAY;
-        (adj[node]||[]).forEach(function(neighbor){
-            if (color[neighbor]===GRAY) {
-                var cycle = [neighbor, node];
-                var cur = node;
-                while (cur!==neighbor && parent[cur]) { cur=parent[cur]; cycle.push(cur); }
-                cycle.reverse();
-                allCycles.push(cycle);
-            } else if (color[neighbor]===WHITE) {
-                parent[neighbor]=node;
-                dfs(neighbor);
-            }
-        });
-        color[node]=BLACK;
-    }
-    Object.keys(allNodes).forEach(function(n){if(color[n]===WHITE)dfs(n)});
-
-    var safeEdges=[], blockedEdges=[];
-    if (allCycles.length>0) {
-        newEdges.forEach(function(edge){
-            var testEdges = existingEdges.slice();
-            testEdges.push(edge);
-            if (_hasCycle(Object.keys(allNodes), testEdges)) blockedEdges.push(edge);
-            else safeEdges.push(edge);
-        });
-    } else {
-        safeEdges = newEdges.slice();
-    }
-    return {has_cycle:allCycles.length>0,cycles:allCycles,safe_edges:safeEdges,blocked_edges:blockedEdges};
-}
-
-function _hasCycle(nodes, edges) {
-    var adj = {};
-    nodes.forEach(function(n){adj[n]=[]});
-    edges.forEach(function(e){adj[e[0]].push(e[1])});
-    var WHITE=0,GRAY=1,BLACK=2;
-    var color = {};
-    nodes.forEach(function(n){color[n]=WHITE});
-
-    function dfs(n) {
-        color[n]=GRAY;
-        for (var i=0;i<(adj[n]||[]).length;i++) {
-            var nb=adj[n][i];
-            if (color[nb]===GRAY) return true;
-            if (color[nb]===WHITE&&dfs(nb)) return true;
-        }
-        color[n]=BLACK;
-        return false;
-    }
-    for (var i=0;i<nodes.length;i++) {
-        if (color[nodes[i]]===WHITE&&dfs(nodes[i])) return true;
-    }
-    return false;
 }
 
 // ═══════════════════════════════════════════════════════════════════
@@ -1019,8 +751,10 @@ function buildAdjacency() {
     if (Object.keys(_adj).length>0) return;
     getAllCourses().forEach(function(c){_adj[c.name]=[];_revAdj[c.name]=[]});
     getAllPrereqs().forEach(function(p){
-        if (_adj[p.course])_adj[p.course].push(p.prereq);
-        if (_revAdj[p.prereq])_revAdj[p.prereq].push(p.course);
+        if (_adj[p.course]) _adj[p.course].push(p.prereq);
+        if (_revAdj[p.prereq]) _revAdj[p.prereq].push(p.course);
+        if (!_adj[p.prereq]) _adj[p.prereq]=[];
+        if (!_revAdj[p.course]) _revAdj[p.course]=[];
     });
 }
 function resetAdjacency() { _adj={}; _revAdj={}; buildAdjacency(); }
@@ -1028,10 +762,10 @@ function resetAdjacency() { _adj={}; _revAdj={}; buildAdjacency(); }
 function getAllPrerequisites(target) {
     buildAdjacency();
     if (!_adj[target]) return new Set();
-    var visited=new Set(),queue=[target];
+    var visited=new Set(),queue=[target],head=0;
     visited.add(target);
-    while(queue.length>0){
-        var cur=queue.shift();
+    while(head<queue.length){
+        var cur=queue[head++];
         (_adj[cur]||[]).forEach(function(pre){if(!visited.has(pre)){visited.add(pre);queue.push(pre)}});
     }
     visited.delete(target);
@@ -1039,41 +773,73 @@ function getAllPrerequisites(target) {
 }
 function topologicalLevels(courseSet) {
     buildAdjacency();
+    var courseArr=Array.from(courseSet);
     var subAdj={},deps={},inDeg={};
-    courseSet.forEach(function(c){
+    courseArr.forEach(function(c){
         subAdj[c]=(_adj[c]||[]).filter(function(p){return courseSet.has(p)});
         inDeg[c]=subAdj[c].length;
     });
-    courseSet.forEach(function(c){subAdj[c].forEach(function(pre){if(!deps[pre])deps[pre]=[];deps[pre].push(c)})});
-    var levels=[],levelMap={},queue=[];
-    courseSet.forEach(function(c){if(inDeg[c]===0)queue.push(c)});
-    while(queue.length>0){
-        var sz=queue.length,curLvl=[];
-        for(var i=0;i<sz;i++){var c=queue.shift();curLvl.push(c);levelMap[c]=levels.length;(deps[c]||[]).forEach(function(d){inDeg[d]--;if(inDeg[d]===0)queue.push(d)})}
+    // 利用缓存的 _revAdj 加速
+    courseArr.forEach(function(c){
+        (_revAdj[c]||[]).forEach(function(dep){
+            if (!courseSet.has(dep)) return;
+            if (!deps[c]) deps[c]=[];
+            deps[c].push(dep);
+        });
+    });
+    var levels=[],levelMap={},queue=[],head=0;
+    courseArr.forEach(function(c){if(inDeg[c]===0)queue.push(c)});
+    while(head<queue.length){
+        var sz=queue.length-head,curLvl=[];
+        for(var i=0;i<sz;i++){
+            var c=queue[head++];curLvl.push(c);levelMap[c]=levels.length;
+            (deps[c]||[]).forEach(function(d){inDeg[d]--;if(inDeg[d]===0)queue.push(d)});
+        }
         levels.push(curLvl.sort());
     }
-    return {levels:levels,levelMap:levelMap};
+    var orphans=courseArr.filter(function(c){return !(c in levelMap)});
+    return {levels:levels,levelMap:levelMap,orphans:orphans};
 }
 function findCriticalPath(target) {
     var allPrereqs=getAllPrerequisites(target);
     var allSet=new Set(allPrereqs);allSet.add(target);
     var r=topologicalLevels(allSet);
-    if(r.levels.length===0)return{criticalPath:[target],levels:[[target]]};
+    if(r.orphans&&r.orphans.length>0)console.warn('findCriticalPath: 检测到环路节点:',r.orphans);
+    if(r.levels.length===0)return{criticalPath:[target],levels:[[target]],hasCycle:!!(r.orphans&&r.orphans.length)};
     buildAdjacency();
-    var path=[],cur=target;
-    while(cur){path.push(cur);var pres=(_adj[cur]||[]).filter(function(p){return allSet.has(p)});if(!pres.length)break;var maxLv=-1,nxt=null;pres.forEach(function(p){var lv=r.levelMap[p];if(lv!==undefined&&lv>maxLv){maxLv=lv;nxt=p}});if(!nxt||maxLv<0)break;cur=nxt}
+    var path=[],visitedInPath=new Set(),cur=target;
+    while(cur!==null&&cur!==undefined){
+        if(visitedInPath.has(cur))break;
+        visitedInPath.add(cur);path.push(cur);
+        var pres=(_adj[cur]||[]).filter(function(p){return allSet.has(p)});
+        if(!pres.length)break;
+        var maxLv=-1,nxt=null;
+        pres.forEach(function(p){var lv=r.levelMap[p];if(lv!==undefined&&lv>maxLv){maxLv=lv;nxt=p}});
+        if(!nxt||maxLv<0)break;
+        cur=nxt;
+    }
     path.reverse();
-    return{criticalPath:path,levels:r.levels};
+    return{criticalPath:path,levels:r.levels,hasCycle:!!(r.orphans&&r.orphans.length)};
 }
 function plan(target) {
     buildAdjacency();
-    if(!_adj[target])return{exists:false,error:'课程不存在'};
+    if(!_adj[target])return{target:target,exists:false,error:'课程「'+target+'」不存在于知识图谱中',has_cycle:false};
     var allPrereqs=getAllPrerequisites(target);
     var cpResult=findCriticalPath(target);
     var semPlan=[];
     cpResult.levels.forEach(function(lc,i){semPlan.push({semester:i+1,courses:lc,count:lc.length})});
     var entries=cpResult.levels.length>0?cpResult.levels[0]:[target];
-    return{target:target,exists:true,critical_path:cpResult.criticalPath,critical_path_length:cpResult.criticalPath.length,semester_plan:semPlan,total_semesters:cpResult.levels.length,total_courses_needed:allPrereqs.size+1,all_prerequisites:Array.from(allPrereqs).sort(),entry_courses:entries};
+    return{
+        target:target,exists:true,
+        critical_path:cpResult.criticalPath,
+        critical_path_length:cpResult.criticalPath.length,
+        semester_plan:semPlan,
+        total_semesters:cpResult.levels.length,
+        total_courses_needed:allPrereqs.size+1,
+        all_prerequisites:Array.from(allPrereqs).sort(),
+        entry_courses:entries,
+        has_cycle:cpResult.hasCycle||false
+    };
 }
 
 // ═══════════════════════════════════════════════════════════════════
@@ -1081,19 +847,36 @@ function plan(target) {
 // ═══════════════════════════════════════════════════════════════════
 var nodes=[],edges=[],_cpNodes={};
 
-function initGraph() { _rebuildGraph(); }
+function initGraph() {
+    // 优先从 Flask API 加载最新课程列表
+    fetch('http://127.0.0.1:5000/path/courses')
+        .then(function(r){return r.json()})
+        .then(function(resp){
+            if (resp.code==='0000' && resp.data && resp.data.courses) {
+                _populateDropdown(resp.data.courses);
+            } else {
+                _populateDropdown(getAllCourses().map(function(c){return c.name}));
+            }
+        })
+        .catch(function(){
+            // 离线回退
+            _populateDropdown(getAllCourses().map(function(c){return c.name}));
+        });
+    _rebuildGraph();
+}
+
+function _populateDropdown(courseNames) {
+    var sel = document.getElementById('target-course-select');
+    sel.innerHTML = '<option value="">-- 选择目标课程 (' + courseNames.length + '门) --</option>';
+    courseNames.sort().forEach(function(name){
+        var opt=document.createElement('option');opt.value=name;opt.textContent=name;sel.appendChild(opt);
+    });
+}
 
 function _rebuildGraph() {
     resetAdjacency();
-    // Clear existing SVG elements
     var svg = d3.select('#svg1');
     svg.selectAll('g').remove();
-
-    var sel = document.getElementById('target-course-select');
-    sel.innerHTML = '<option value="">-- 选择目标课程 ('+getAllCourses().length+'门) --</option>';
-    getAllCourses().map(function(c){return c.name}).sort().forEach(function(name){
-        var opt=document.createElement('option');opt.value=name;opt.textContent=name;sel.appendChild(opt);
-    });
 
     nodes = getAllCourses().map(function(c){return{name:c.name,description:c.details}});
     var nameToIdx = {};
@@ -1183,17 +966,60 @@ function _showPathErr(msg){var el=document.getElementById('path-error');el.textC
 function planPath(){
     var target=document.getElementById('target-course-select').value;
     if(!target){_showPathErr('请先选择目标课程');return}
-    var btn=document.getElementById('btn-plan');btn.disabled=true;
+
+    var btn=document.getElementById('btn-plan');
+    btn.disabled=true;btn.textContent='⏳ 计算中...';
     document.getElementById('path-loading').style.display='block';
     document.getElementById('path-result').style.display='none';
     document.getElementById('path-error').style.display='none';
     document.getElementById('path-legend-bar').style.display='none';
-    setTimeout(function(){
-        var result=plan(target);btn.disabled=false;
-        document.getElementById('path-loading').style.display='none';
-        if(result.exists){_showResult(result);_highlightPath(result);document.getElementById('path-legend-bar').style.display='block'}
-        else _showPathErr(result.error||'规划失败');
-    },100);
+    clearPath();
+
+    // 优先调用 Flask 后端 API，获取实时 Neo4j 数据
+    var apiUrl = 'http://127.0.0.1:5000/path/plan?target_course=' + encodeURIComponent(target);
+
+    fetch(apiUrl)
+        .then(function(resp){ return resp.json(); })
+        .then(function(resp){
+            btn.disabled=false;btn.textContent='🚀 规划最优路径';
+            document.getElementById('path-loading').style.display='none';
+
+            if (resp.code === '0000' && resp.data && resp.data.exists) {
+                var data = resp.data;
+                _showResult(data);
+                _highlightPath(data);
+                document.getElementById('path-legend-bar').style.display='block';
+                if(data.has_cycle) _showPathErr('⚠ 检测到循环依赖，路径可能不完整');
+            } else {
+                var err = (resp.data && resp.data.error) || '路径规划失败';
+                // 后端失败时回退到本地 JS 算法
+                console.warn('Flask API 不可用，回退到本地算法:', err);
+                var localResult = plan(target);
+                if(localResult.exists){
+                    _showResult(localResult);
+                    _highlightPath(localResult);
+                    document.getElementById('path-legend-bar').style.display='block';
+                    _showPathErr('⚠ 已切换为本地离线模式（数据可能非最新）');
+                } else {
+                    _showPathErr(localResult.error||'规划失败');
+                }
+            }
+        })
+        .catch(function(err){
+            btn.disabled=false;btn.textContent='🚀 规划最优路径';
+            document.getElementById('path-loading').style.display='none';
+            // 网络不通时回退到本地 JS 算法
+            console.warn('无法连接 Flask (' + err.message + ')，回退到本地算法');
+            var localResult = plan(target);
+            if(localResult.exists){
+                _showResult(localResult);
+                _highlightPath(localResult);
+                document.getElementById('path-legend-bar').style.display='block';
+                _showPathErr('⚠ 已切换为本地离线模式（请确认 Flask 端口5000已启动）');
+            } else {
+                _showPathErr(localResult.error||'规划失败');
+            }
+        });
 }
 function _showResult(data){
     document.getElementById('cp-text').innerHTML=data.critical_path.join(' <span class="cp-arrow">→</span> ');
@@ -1204,21 +1030,28 @@ function _showResult(data){
     document.getElementById('path-result').style.display='block';
 }
 function _highlightPath(data){
-    _cpNodes={};data.critical_path.forEach(function(n){_cpNodes[n]=true});
-    var relNodes={};(data.all_prerequisites||[]).forEach(function(n){relNodes[n]='pre'});
-    relNodes[data.target]='target';
+    _cpNodes={};
+    if(data.critical_path)data.critical_path.forEach(function(n){_cpNodes[n]=true});
+    var relNodes={};
+    if(data.all_prerequisites)data.all_prerequisites.forEach(function(n){relNodes[n]='pre'});
+    if(data.target)relNodes[data.target]='target';
     var cpEdges={};
-    for(var i=0;i<data.critical_path.length-1;i++){var f=data.critical_path[i],t=data.critical_path[i+1];cpEdges[t+'|||'+f]=true;cpEdges[f+'|||'+t]=true}
+    var cp=data.critical_path||[];
+    for(var i=0;i<cp.length-1;i++){var f=cp[i],t=cp[i+1];cpEdges[t+'|||'+f]=true;cpEdges[f+'|||'+t]=true}
     var svg=window._svg||d3.select('#svg1');
-    svg.selectAll('.nodes circle').attr('class',function(d){if(_cpNodes[d.name])return'cp-node';if(relNodes[d.name])return'pre-node';return'inactive'});
+    var ns=svg.selectAll('.nodes circle');
+    if(ns.empty())return;
+    ns.attr('class',function(d){if(_cpNodes[d.name])return'cp-node';if(relNodes[d.name])return'pre-node';return'inactive'});
     svg.selectAll('.texts text').attr('class',function(d){if(_cpNodes[d.name])return'cp-text';if(relNodes[d.name])return'pre-text';return'inactive'});
     svg.selectAll('.links line').attr('class',function(d){var k1=d.source.name+'|||'+d.target.name,k2=d.target.name+'|||'+d.source.name;if(cpEdges[k1]||cpEdges[k2])return'cp-edge';if(_cpNodes[d.source.name]&&_cpNodes[d.target.name])return'pre-edge';return'inactive'});
 }
 function clearPath(){
     _cpNodes={};
     var svg=window._svg||d3.select('#svg1');
-    svg.selectAll('.nodes circle').attr('class','');svg.selectAll('.texts text').attr('class','');svg.selectAll('.links line').attr('class','');
-    document.getElementById('path-result').style.display='none';document.getElementById('path-legend-bar').style.display='none';
+    var ns=svg.selectAll('.nodes circle');
+    if(!ns.empty()){ns.attr('class','');svg.selectAll('.texts text').attr('class','');svg.selectAll('.links line').attr('class','')}
+    var re=document.getElementById('path-result');if(re)re.style.display='none';
+    var lb=document.getElementById('path-legend-bar');if(lb)lb.style.display='none';
 }
 
 // ═══════════════════════════════════════════════════════════════════
@@ -1251,7 +1084,7 @@ document.getElementById('question').addEventListener('keydown',function(e){if(e.
 </html>'''
 
 # Write the file
-output_path = 'standalone_full.html'
+output_path = 'app.html'
 with open(output_path, 'w', encoding='utf-8') as f:
     f.write(html)
 
